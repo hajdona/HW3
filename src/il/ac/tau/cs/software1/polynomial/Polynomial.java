@@ -116,7 +116,7 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		double[] newCoefficients = new double[this.coefficients.length - 1];
+		double[] newCoefficients = new double[Math.max(1, this.coefficients.length - 1)];
 		for(int i = 1; i < this.coefficients.length; i++) {
 			newCoefficients[i - 1] = i * this.coefficients[i];
 		}
