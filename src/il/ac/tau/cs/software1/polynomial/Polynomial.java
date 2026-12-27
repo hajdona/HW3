@@ -101,8 +101,11 @@ public class Polynomial {
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		for(int i = 0; i < this.coefficients.length; i++) {
+			result += this.coefficients[i] * Math.pow(x, i);
+		}
+		return result;
 	}
 
 	/*
@@ -113,8 +116,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		double[] newCoefficients = new double[this.coefficients.length - 1];
+		for(int i = 1; i < this.coefficients.length; i++) {
+			newCoefficients[i - 1] = i * this.coefficients[i];
+		}
+		Polynomial result = new Polynomial(newCoefficients);
+		return result;
 	}
 
 	/*
@@ -123,7 +130,13 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
+		Polynomial firstDerivative = this.getFirstDerivation();
+		if (firstDerivative.computePolynomial(x) == 0) {
+			Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+			if (secondDerivative.computePolynomial(x) != 0) {
+				return true;
+			}
+		}
 		return false;
 	}
 }
